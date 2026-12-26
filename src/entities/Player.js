@@ -88,12 +88,9 @@ export class Player extends Phaser.GameObjects.Container {
   }
 
   shoot() {
-    const reach = 34;
-    this.scene.bulletGroup.fireBullet(
-      this.x + Math.cos(this.rotation) * reach,
-      this.y + Math.sin(this.rotation) * reach,
-      this.rotation,
-    );
+    // Bullets start at the player centre (hidden under the sprite), so that even the
+    // smallest enemy standing on the player can be hit.
+    this.scene.bulletGroup.fireBullet(this.x, this.y, this.rotation);
     this.fireCooldown = PLAYER.fireRate;
     playSound('shoot');
 

@@ -112,3 +112,16 @@ test.describe('touch', () => {
     await touch('touchEnd', []);
   });
 });
+
+test('can shoot an enemy that is standing on the player', async ({ page }) => {
+  await startGame(page);
+  await page.evaluate(() => {
+    const scene = window.__game.scene.getScene('GameScene');
+    const enemy = scene.enemyGroup.spawn('fast');
+    scene.player.invulnerableTime = 1e9;
+    enemy.body.reset(scene.player.x, scene.player.y);
+  });
+  await page.mouse.move(700, 300);
+  await page.mouse.down();
+  await expect.poll(async () => (await read(page)).score).toBeGreaterThanOrEqual(150);
+});
