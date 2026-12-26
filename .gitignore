@@ -8,3 +8,9 @@ Thumbs.db
 
 # Claude
 .claude/
+
+# Node
+node_modules/
+dist/
+test-results/
+playwright-report/
