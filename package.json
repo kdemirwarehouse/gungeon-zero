@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@fontsource/press-start-2p": "^6.0.0",
-    "phaser": "^3.60.0"
+    "phaser": "^3.90.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
