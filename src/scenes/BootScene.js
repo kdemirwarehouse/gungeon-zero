@@ -1,5 +1,10 @@
-class BootScene extends Phaser.Scene {
-  constructor() { super({ key: 'BootScene' }); }
+import Phaser from 'phaser';
+import { GAME_WIDTH, GAME_HEIGHT } from '../core/config.js';
+
+export class BootScene extends Phaser.Scene {
+  constructor() {
+    super({ key: 'BootScene' });
+  }
 
   create() {
     this._makePlayerBody();
@@ -13,7 +18,10 @@ class BootScene extends Phaser.Scene {
     this._makeMuzzleFlash();
     this._makeHealthPack();
     this._makeGrid();
-    this.scene.start('MenuScene');
+    this._makeEnemyBullet();
+    // Text is drawn to canvas once, so the pixel font has to be ready first.
+    const start = () => this.scene.start('MenuScene');
+    document.fonts.load("16px 'Press Start 2P'").then(start, start);
   }
 
   _makePlayerBody() {
@@ -65,11 +73,18 @@ class BootScene extends Phaser.Scene {
     g.fillCircle(15, 17, 12);
     // Body — angular hex shape
     g.fillStyle(0xe84040);
-    g.fillPoints([
-      { x:14, y:2 }, { x:24, y:7 }, { x:26, y:18 },
-      { x:18, y:26 }, { x:6, y:26 }, { x:2, y:18 },
-      { x:2, y:7 }
-    ], true);
+    g.fillPoints(
+      [
+        { x: 14, y: 2 },
+        { x: 24, y: 7 },
+        { x: 26, y: 18 },
+        { x: 18, y: 26 },
+        { x: 6, y: 26 },
+        { x: 2, y: 18 },
+        { x: 2, y: 7 },
+      ],
+      true,
+    );
     // Core
     g.fillStyle(0xff6666);
     g.fillCircle(14, 14, 6);
@@ -162,6 +177,16 @@ class BootScene extends Phaser.Scene {
     g.destroy();
   }
 
+  _makeEnemyBullet() {
+    const g = this.make.graphics({ x: 0, y: 0, add: false });
+    g.fillStyle(0xff2266);
+    g.fillCircle(6, 6, 6);
+    g.fillStyle(0xffccdd);
+    g.fillCircle(6, 6, 2);
+    g.generateTexture('enemy_bullet', 12, 12);
+    g.destroy();
+  }
+
   _makeParticle() {
     const g = this.make.graphics({ x: 0, y: 0, add: false });
     g.fillStyle(0xffffff);
@@ -195,8 +220,8 @@ class BootScene extends Phaser.Scene {
     const g = this.make.graphics({ x: 0, y: 0, add: false });
     g.lineStyle(1, 0x1a1a2e, 1);
     const step = 40;
-    for (let x = 0; x <= GAME_WIDTH; x += step)  g.lineBetween(x, 0, x, GAME_HEIGHT);
-    for (let y = 0; y <= GAME_HEIGHT; y += step)  g.lineBetween(0, y, GAME_WIDTH, y);
+    for (let x = 0; x <= GAME_WIDTH; x += step) g.lineBetween(x, 0, x, GAME_HEIGHT);
+    for (let y = 0; y <= GAME_HEIGHT; y += step) g.lineBetween(0, y, GAME_WIDTH, y);
     g.generateTexture('grid', GAME_WIDTH, GAME_HEIGHT);
     g.destroy();
   }
